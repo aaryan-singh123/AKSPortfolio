@@ -108,12 +108,11 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
 .cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{background:#0e0e12;border:1px solid rgba(255,255,255,.09);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s ease,box-shadow .25s ease}
 .card:hover{border-color:rgba(255,243,19,.48);box-shadow:0 20px 48px rgba(0,0,0,.48),0 0 0 1px rgba(255,243,19,.14)}
-.thumb{aspect-ratio:16/8.8;padding:14px;background:linear-gradient(180deg,#a6850a 0%,#634f06 78%,#201905 100%);border-bottom:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
-.thumb::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(255,255,255,.76);border-radius:12px;background:radial-gradient(circle at 50% 42%,rgba(255,243,19,.09),rgba(0,0,0,.25));pointer-events:none}
-.thumb svg{position:relative;display:block;width:100%;height:100%;z-index:1}
-.thumb .s{fill:none;stroke:rgba(255,255,255,.94);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.thumb .a{fill:#fff313}.thumb .as{fill:none;stroke:#fff68f;stroke-width:2;stroke-linecap:round}
-.thumb .d{fill:rgba(255,255,255,.22)}
+.thumb{aspect-ratio:16/9;background:#09090b;border-bottom:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+.thumb svg{position:absolute;inset:0;width:100%;height:100%}
+.thumb .s{fill:none;stroke:var(--paper);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.thumb .a{fill:var(--acc)}.thumb .as{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round}
+.thumb .d{fill:rgba(244,242,236,.2)}
 .card .body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:0;flex:1}
 .kind{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f5d826;margin-bottom:6px;padding:0;background:none}
 .kind.hw{color:#f5d826;background:none;box-shadow:none}
@@ -127,26 +126,13 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
 .pts li::before{content:"";position:absolute;left:0;top:.56em;width:5px;height:5px;border-radius:50%;background:#f5d826}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:4px;margin-bottom:18px}
 .tags span{font-size:11.8px;font-weight:500;color:#c4c4cc;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:999px;padding:4px 11px;line-height:1.3}
-.note-box{margin-bottom:18px;padding:10px 13px;border-radius:10px;background:rgba(255,243,19,.06);border:1px solid rgba(255,243,19,.28);color:#eee396;font-size:12.6px;line-height:1.45}
 .lnks{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding-top:2px}
-.lnks a,.lnks button{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.2 var(--body);padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e6e6ec;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
-.lnks a:hover,.lnks button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:#fff}
-.lnks .btn-case{background:rgba(255,243,19,.13);border-color:rgba(255,243,19,.42);color:#fff27a}
-.lnks .btn-case:hover{background:rgba(255,243,19,.23);border-color:rgba(255,243,19,.75);color:#fff9b0}
+.lnks a{display:inline-flex;align-items:center;gap:6px;font:600 13px/1.2 var(--body);padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#e6e6ec;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+.lnks a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.32);color:#fff}
 .lnks .btn-live{background:#f4f2ec;border-color:#f4f2ec;color:#09090b}
 .lnks .btn-live:hover{background:#fff;border-color:#fff;color:#09090b;transform:translateY(-1px)}
+.lnks a.todo:hover{transform:none}
 .lnks svg{width:13px;height:13px;flex:none}
-.cmodal-bg{position:fixed;inset:0;z-index:90;background:rgba(5,5,7,.82);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .2s ease}
-.cmodal-bg.open{opacity:1;pointer-events:auto}
-.cmodal-bg[hidden]{display:none}
-.cmodal{width:min(680px,100%);max-height:min(88vh,780px);overflow-y:auto;background:#101014;border:1px solid rgba(255,243,19,.36);border-radius:16px;padding:26px 28px;box-shadow:0 24px 64px rgba(0,0,0,.72);position:relative}
-.cmodal-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px}
-.cmodal-close{width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e6e6ec;font:600 18px/1 var(--body);cursor:pointer;display:grid;place-items:center;flex:none}
-.cmodal-close:hover{background:rgba(255,255,255,.14);color:#fff}
-.cmodal h3{font:800 clamp(24px,2.4vw,30px)/1.15 var(--body);color:#fff;margin-bottom:8px}
-.cmodal .desc{color:#c0c0c9;font-size:15px;line-height:1.55;margin-bottom:18px}
-.cmodal .pts{margin-bottom:18px}
-.cmodal .tags{margin-bottom:20px}
 
 .stack{margin-top:clamp(26px,5vh,54px);display:grid;gap:0}
 .row{display:grid;grid-template-columns:clamp(110px,14vw,220px) 1fr;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
@@ -266,7 +252,6 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
   .lst span{text-align:left}
   .lst .ph{max-width:260px}
   .card .body{padding:18px 18px 20px}
-  .cmodal{padding:20px 18px}
 }
 </style>
 
@@ -389,9 +374,7 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
           <li>Completed on 19 October 2026 and actively used by the college</li>
         </ul>
         <div class="tags" data-b="box"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Express</span><span>MySQL</span></div>
-        <div class="note-box" data-b="box">Built for and integrated with Keraleeya Samajam's Model College internal system; not hosted as a public external demo.</div>
         <div class="lnks" data-b="box">
-          <button type="button" class="btn-case" data-case="campushub">Read case study <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <a class="btn-live" data-plink="campushub.live" href="#">Live Demo <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn-gh" data-plink="campushub.github" href="https://github.com/aaryan-singh123/campushub-venue-booking-system"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
         </div>
@@ -424,7 +407,6 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
         </ul>
         <div class="tags" data-b="box"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Google Apps Script</span><span>Google Sheets</span><span>Google Drive</span></div>
         <div class="lnks" data-b="box">
-          <button type="button" class="btn-case" data-case="resumestudio">Read case study <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <a class="btn-live" data-plink="resumestudio.live" href="https://aksresumestudio.netlify.app/">Live Demo <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn-gh" data-plink="resumestudio.github" href="https://github.com/aaryan-singh123/Resume-Studio"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
         </div>
@@ -452,9 +434,7 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
           <li>Supabase backend built to support a real clinic workflow</li>
         </ul>
         <div class="tags" data-b="box"><span>Supabase</span><span>Role-based login</span><span>PDF prescriptions</span><span>WhatsApp</span></div>
-        <div class="note-box" data-b="box">Built for a real clinic workflow; full source code is available on GitHub.</div>
         <div class="lnks" data-b="box">
-          <button type="button" class="btn-case" data-case="docly">Read case study <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <a class="btn-live" data-plink="docly.live" href="#">Live Demo <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn-gh" data-plink="docly.github" href="https://github.com/aaryan-singh123/Docly-Smart_Clinic_Management_System"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
         </div>
@@ -483,7 +463,6 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
         </ul>
         <div class="tags" data-b="box"><span>Student tracking</span><span>Fee management</span><span>WhatsApp</span><span>Analytics</span></div>
         <div class="lnks" data-b="box">
-          <button type="button" class="btn-case" data-case="edutrack">Read case study <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <a class="btn-live" data-plink="edutrack.live" href="#">Live Demo <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn-gh" data-plink="edutrack.github" href="https://github.com/aaryan-singh123/EduTrack_Pro-Class_Management_System"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
         </div>
@@ -512,8 +491,7 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
         </ul>
         <div class="tags" data-b="box"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Web game</span><span>Visual novel</span><span>Team project</span></div>
         <div class="lnks" data-b="box">
-          <button type="button" class="btn-case" data-case="astrakalpa">Read case study <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <a class="btn-live" data-plink="astrakalpa.live" href="#">Play online <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn-live" data-plink="astrakalpa.live" href="#">Live Demo <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5h5.5V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="btn-gh" data-plink="astrakalpa.github" href="https://github.com/aaryan-singh123/kalki-The_Avatar_Visual_Novel_Web_Game"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
         </div>
       </div>
@@ -615,23 +593,6 @@ h2.h{font:900 clamp(44px,6.4vw,104px)/.88 var(--display);text-transform:uppercas
 
 </main>
 
-<!-- case study modal -->
-<div class="cmodal-bg" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" hidden>
-  <div class="cmodal">
-    <div class="cmodal-hd">
-      <div><span class="kind" id="cmKind"></span><h3 id="cmTitle"></h3></div>
-      <button type="button" class="cmodal-close" id="cmClose" aria-label="Close case study">&times;</button>
-    </div>
-    <p class="desc" id="cmDesc"></p>
-    <div class="card-sec"><span class="sec-lbl">Problem it solves</span><p id="cmProblem"></p></div>
-    <div class="card-sec"><span class="sec-lbl">My contribution</span><p id="cmContrib"></p></div>
-    <ul class="pts" id="cmPts"></ul>
-    <div class="tags" id="cmTags"></div>
-    <div class="note-box" id="cmNote" hidden></div>
-    <div class="lnks" id="cmLnks"></div>
-  </div>
-</div>
-
 <!-- tool layer -->
 <div id="stage" aria-hidden="true"></div>
 <canvas id="swarm" aria-hidden="true"></canvas>
@@ -653,7 +614,7 @@ const CFG = {
     resumeWeb:  'Data Analyst Resume.pdf',
     resumeData: 'Web Developer Resume.pdf'
   },
-  // Paste your project links here. The GitHub button always shows (it does nothing until you add a link); 'live' buttons appear only once filled in.
+  // Paste your project links here. Both GitHub and Live Demo buttons always show (they do nothing until you add a link).
   projects: {
     blackbox:     { github: '', live: '' },
     campushub:    { github: 'https://github.com/aaryan-singh123/campushub-venue-booking-system', live: '' },
@@ -705,53 +666,13 @@ for (const a of $$('[data-link]')) {
 for (const a of $$('[data-plink]')) {
   const [p, k] = a.dataset.plink.split('.'), v = CFG.projects[p] && CFG.projects[p][k];
   if (!v) {
-    if (k === 'github') { a.classList.add('todo'); a.addEventListener('click', e => e.preventDefault()); } else a.remove();
+    a.classList.add('todo');
+    a.addEventListener('click', e => e.preventDefault());
     continue;
   }
   a.href = v; a.target = '_blank'; a.rel = 'noopener';
 }
 for (const l of $$('.lnks')) if (!l.children.length) l.remove();
-
-/* ---------- case study modal (reads structured content directly from cards) ---------- */
-const cm = {
-  bg: $('#caseModal'), close: $('#cmClose'), kind: $('#cmKind'), title: $('#cmTitle'),
-  desc: $('#cmDesc'), problem: $('#cmProblem'), contrib: $('#cmContrib'),
-  pts: $('#cmPts'), tags: $('#cmTags'), note: $('#cmNote'), lnks: $('#cmLnks')
-};
-let cmTrigger = null;
-function openCaseStudy(btn) {
-  const card = btn.closest('.card');
-  if (!card) return;
-  cmTrigger = btn;
-  const secs = $$('.card-sec p', card);
-  cm.kind.textContent = ($('.kind', card) && $('.kind', card).textContent) || '';
-  cm.title.textContent = ($('h3', card) && $('h3', card).textContent) || '';
-  cm.desc.textContent = ($('.desc', card) && $('.desc', card).textContent) || '';
-  cm.problem.textContent = (secs[0] && secs[0].textContent) || '';
-  cm.contrib.textContent = (secs[1] && secs[1].textContent) || '';
-  const fillList = (target, items, tag) => {
-    target.replaceChildren(...items.map(src => { const el = document.createElement(tag); el.textContent = src.textContent; return el; }));
-  };
-  fillList(cm.pts, $$('.pts li', card), 'li');
-  fillList(cm.tags, $$('.tags span', card), 'span');
-  const noteEl = $('.note-box', card);
-  if (noteEl) { cm.note.textContent = noteEl.textContent; cm.note.hidden = false; } else { cm.note.hidden = true; }
-  cm.lnks.innerHTML = '';
-  for (const a of $$('.lnks a', card)) cm.lnks.appendChild(a.cloneNode(true));
-  cm.bg.hidden = false;
-  document.body.style.overflow = 'hidden';
-  requestAnimationFrame(() => { cm.bg.classList.add('open'); cm.close.focus(); });
-}
-function closeCaseStudy() {
-  if (cm.bg.hidden) return;
-  cm.bg.classList.remove('open');
-  document.body.style.overflow = '';
-  setTimeout(() => { cm.bg.hidden = true; if (cmTrigger) cmTrigger.focus(); }, 180);
-}
-for (const btn of $$('[data-case]')) btn.addEventListener('click', () => openCaseStudy(btn));
-cm.close.addEventListener('click', closeCaseStudy);
-cm.bg.addEventListener('click', e => { if (e.target === cm.bg) closeCaseStudy(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !cm.bg.hidden) closeCaseStudy(); });
 
 /* ---------- certificate and achievement images ---------- */
 for (const f of $$('.ph[data-img]')) {
